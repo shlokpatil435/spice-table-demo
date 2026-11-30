@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Spice Table — a modern Indian dining experience with bold flavours, warm hospitality and memorable meals." />
+  <title>The Spice Table | Modern Indian Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#11120f;--panel:#1a1b17;--cream:#f5efe3;--muted:#b9b2a5;--gold:#d6a85f;--line:rgba(245,239,227,.13)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--cream);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{font-family:"Playfair Display",serif;font-size:25px;letter-spacing:.3px}
+    .brand span{color:var(--gold)}
+    nav{display:flex;gap:30px;color:#e8dfd1;font-size:13px}
+    nav a:hover,.text-link:hover{color:var(--gold)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border:1px solid var(--gold);background:var(--gold);color:#17150f;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.2s;cursor:pointer}
+    .btn:hover{background:transparent;color:var(--gold)}
+    .btn-outline{background:transparent;color:var(--cream);border-color:rgba(245,239,227,.45)}
+    .hero{min-height:650px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px;padding:65px 0}
+    .eyebrow{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+    h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500;line-height:1.12}
+    h1{font-size:clamp(48px,6vw,76px);margin:20px 0}
+    h1 em{color:var(--gold);font-style:normal}
+    .hero p{color:var(--muted);max-width:490px;font-size:16px;margin-bottom:30px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap}
+    .hero-image{height:500px;position:relative}
+    .hero-image img{width:100%;height:100%;object-fit:cover;display:block}
+    .image-tag{position:absolute;bottom:22px;left:-22px;background:var(--gold);color:#17150f;padding:15px 20px;font-family:"Playfair Display",serif;font-size:18px}
+    section{padding:88px 0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 42px}
+    h2{font-size:clamp(34px,4vw,48px);margin:12px 0}
+    .section-head p,.muted{color:var(--muted)}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .dish{background:var(--panel);border:1px solid var(--line)}
+    .dish img{width:100%;height:220px;object-fit:cover;display:block}
+    .dish-info{padding:20px}
+    .dish-title{display:flex;justify-content:space-between;gap:12px;align-items:start}
+    .dish h3{font-size:22px}
+    .price{color:var(--gold);font-weight:700;white-space:nowrap}
+    .dish p{color:var(--muted);font-size:13px;margin-top:9px}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;background:#171813}
+    .about img{width:100%;height:420px;object-fit:cover}
+    .about-copy p{color:var(--muted);margin:18px 0 25px}
+    .features{display:flex;gap:26px;flex-wrap:wrap;margin-top:25px}
+    .feature strong{display:block;color:var(--gold);font-family:"Playfair Display",serif;font-size:25px}
+    .feature span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+    .reservation{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:start}
+    .reservation-copy p{color:var(--muted);margin-top:18px}
+    form{background:var(--panel);padding:30px;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    label{font-size:11px;color:var(--muted);display:block;margin-bottom:7px;text-transform:uppercase;letter-spacing:.1em}
+    input,select,textarea{width:100%;padding:13px;background:#11120f;border:1px solid var(--line);color:var(--cream);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+    .full{grid-column:1/-1}
+    form button{width:100%}
+    .contact{background:#171813;text-align:center}
+    .contact-grid{display:flex;justify-content:center;gap:55px;flex-wrap:wrap;margin:35px 0;color:var(--muted);font-size:14px}
+    .contact-grid strong{display:block;color:var(--cream);margin-bottom:5px}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .notice{font-size:11px;color:#8f897e;margin-top:18px}
+    .mobile-toggle{display:none;background:none;border:1px solid var(--line);color:var(--cream);padding:8px 11px}
+    @media(max-width:800px){
+      nav{display:none;position:absolute;top:82px;left:0;right:0;background:#171813;padding:22px 25px;flex-direction:column;gap:18px;z-index:5;border-bottom:1px solid var(--line)}
+      nav.open{display:flex}.mobile-toggle{display:block}.topbar>.btn{display:none}
+      .hero,.about,.reservation{grid-template-columns:1fr}
+      .hero{padding:55px 0;gap:35px}.hero-image{height:370px;margin-left:15px}
+      .image-tag{left:-15px}.menu-grid{grid-template-columns:1fr 1fr}
+      .about{gap:30px}.about img{height:300px}
+    }
+    @media(max-width:540px){.wrap{width:min(100% - 30px,1160px)}section{padding:65px 0}.menu-grid{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:20px}.full{grid-column:auto}.hero-image{height:300px}.contact-grid{gap:25px}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#home">The <span>Spice</span> Table.</a>
+    <nav id="nav">
+      <a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#about">Our Story</a><a href="#reservation">Reservations</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#reservation">Book a Table</a>
+    <button class="mobile-toggle" id="toggle" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">A modern Indian dining experience</div>
+        <h1>Tradition, served with a <em>twist.</em></h1>
+        <p>Discover bold Indian flavours, thoughtfully prepared with fresh ingredients and a little creativity. Good food, warm company, unforgettable evenings.</p>
+        <div class="actions"><a class="btn" href="#menu">Explore Menu</a><a class="btn btn-outline" href="#reservation">Reserve Your Table</a></div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1200&q=85" alt="Indian thali with a variety of dishes">
+        <div class="image-tag">Made with passion. Served with love.</div>
+      </div>
+    </div>
+
+    <section id="menu">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">A taste of our kitchen</div><h2>Guest favourites</h2><p>A sample of the flavours waiting for you. Our menu can be customised to match your restaurant's real dishes and prices.</p></div>
+        <div class="menu-grid">
+          <article class="dish"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=900&q=85" alt="Butter chicken curry"><div class="dish-info"><div class="dish-title"><h3>Butter Chicken</h3><span class="price">₹329</span></div><p>Smoky tandoori chicken in a rich tomato and butter gravy.</p></div></article>
+          <article class="dish"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=85" alt="Paneer curry"><div class="dish-info"><div class="dish-title"><h3>Paneer Lababdar</h3><span class="price">₹269</span></div><p>Soft paneer simmered in a creamy, aromatic masala.</p></div></article>
+          <article class="dish"><img src="https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=900&q=85" alt="Chicken biryani"><div class="dish-info"><div class="dish-title"><h3>Chicken Dum Biryani</h3><span class="price">₹299</span></div><p>Fragrant basmati rice layered with spices and tender chicken.</p></div></article>
+        </div>
+        <p class="notice" style="text-align:center">Demo menu and prices are illustrative, not a real restaurant menu.</p>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="wrap" style="display:contents"></div>
+      <div><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=85" alt="Warm restaurant dining space"></div>
+      <div class="about-copy" style="padding:0 max(25px, calc((100vw - 1160px)/2)) 0 0">
+        <div class="eyebrow">Our story</div><h2>Where every meal feels like a celebration.</h2>
+        <p>At The Spice Table, we believe the best memories are made around a table. Our kitchen brings together familiar Indian comfort food and fresh, modern flavours in a welcoming space made for sharing.</p>
+        <a class="text-link" href="#reservation">Come dine with us ↗</a>
+        <div class="features"><div class="feature"><strong>Fresh</strong><span>Quality ingredients</span></div><div class="feature"><strong>Local</strong><span>Warm hospitality</span></div><div class="feature"><strong>Made</strong><span>With care daily</span></div></div>
+      </div>
+    </section>
+
+    <section id="reservation">
+      <div class="wrap reservation">
+        <div class="reservation-copy"><div class="eyebrow">Save your seat</div><h2>Let's make it a date.</h2><p>Planning a family dinner, a catch-up with friends or a special celebration? Send us your reservation request and we'll be happy to help.</p><p class="notice">This is a front-end demo. Submitting opens WhatsApp with your booking details; it does not create a confirmed reservation automatically.</p></div>
+        <form id="booking">
+          <div><label for="name">Your name</label><input id="name" name="name" placeholder="Full name" required></div>
+          <div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" placeholder="Your number" required></div>
+          <div><label for="date">Date</label><input id="date" name="date" type="date" required></div>
+          <div><label for="guests">Guests</label><select id="guests" name="guests"><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option><option>5 Guests</option><option>6+ Guests</option></select></div>
+          <div class="full"><label for="message">Special request (optional)</label><textarea id="message" name="message" rows="3" placeholder="Any occasion or seating preference?"></textarea></div>
+          <div class="full"><button class="btn" type="submit">Send Reservation Request</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap"><div class="eyebrow">We'd love to hear from you</div><h2>Come hungry. Leave happy.</h2><p class="muted">Visit us for good food and even better company.</p>
+        <div class="contact-grid">
+          <div><strong>Find us</strong>Roha, Maharashtra, India (demo address)</div>
+          <div><strong>Call us</strong>+91 90000 00000 (demo number)</div>
+          <div><strong>Opening hours</strong>Mon – Sun · 11:00 AM – 11:00 PM (demo hours)</div>
+        </div>
+        <a class="btn" id="whatsapp" href="#">Chat on WhatsApp</a>
+        <p class="notice">Demo business details. Replace with the restaurant's verified address, phone number and timings before publishing for a real client.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span class="brand">The <span>Spice</span> Table.</span><span>© <span id="year"></span> The Spice Table. Demo website by Shlok Patil.</span></div></footer>
+  <script>
+    const DEMO_WHATSAPP = "919000000000"; // Replace with the restaurant's WhatsApp number, country code included.
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("toggle").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
+    document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>document.getElementById("nav").classList.remove("open")));
+    document.getElementById("whatsapp").href = `https://wa.me/${DEMO_WHATSAPP}?text=${encodeURIComponent("Hello The Spice Table! I'd like to know more.")}`;
+    document.getElementById("booking").addEventListener("submit",e=>{
+      e.preventDefault();
+      const d=new FormData(e.target);
+      const msg=`Hello The Spice Table! I'd like to request a table reservation.\nName: ${d.get("name")}\nPhone: ${d.get("phone")}\nDate: ${d.get("date")}\nGuests: ${d.get("guests")}\nRequest: ${d.get("message")||"None"}`;
+      window.open(`https://wa.me/${DEMO_WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank");
+    });
+  </script>
+</body>
+</html>
